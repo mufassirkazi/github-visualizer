@@ -3,6 +3,16 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  
+  /* Brown Mode Palette */
+  --color-void: #2D1B16;
+  --color-floor: #EBE2CF;
+  --color-carpet-tech: #5D4037;
+  --color-desk: #8D6E63;
+  --color-desk-surface: #FFF3E0;
+  --color-chair: #3E2723;
+  --color-text-main: #3E2723;
+  --color-text-muted: #8D6E63;
 }
 
 @theme inline {
@@ -17,6 +27,122 @@
     --background: #0a0a0a;
     --foreground: #ededed;
   }
+}
+
+/* Brown Mode Utilities */
+.bg-brown-void {
+  background-color: var(--color-void);
+  background-image: radial-gradient(circle at center, #3E2723 0%, #2D1B16 100%);
+}
+
+.bg-warm-floor {
+  background-color: var(--color-floor);
+  background-image: radial-gradient(#D7CCC8 15%, transparent 16%);
+  background-size: 12px 12px;
+}
+
+.bg-warm-desk-area {
+  background-color: #D7CCC8; /* Lighter than tech carpet, warm beige */
+  background-image: repeating-linear-gradient(45deg, #BCAAA4 0, #BCAAA4 1px, transparent 0, transparent 50%);
+  background-size: 10px 10px;
+}
+
+.text-brown-main { color: var(--color-text-main); }
+.text-brown-muted { color: var(--color-text-muted); }
+.border-brown-main { border-color: var(--color-text-main); }
+.border-brown-muted { border-color: var(--color-text-muted); }
+
+@keyframes walk-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+.animate-walk-bounce {
+  animation: walk-bounce 0.4s ease-in-out infinite;
+}
+
+@keyframes swing {
+  0% { transform: rotate(-15deg); }
+  100% { transform: rotate(15deg); }
+}
+
+.animate-swing {
+  animation: swing 0.5s ease-in-out infinite alternate;
+  transform-origin: top center;
+}
+
+.animate-swing-reverse {
+  animation: swing 0.5s ease-in-out infinite alternate-reverse;
+  transform-origin: top center;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+/* Warm Carpet Pattern */
+.bg-warm-carpet {
+  background-color: #d6cfc7;
+  background-image: radial-gradient(#bcaaa4 15%, transparent 16%);
+  background-size: 6px 6px;
+}
+
+/* Wood Floor Pattern (Darker/Richer) */
+.bg-warm-wood {
+  background-color: #8d6e63;
+  background-image: 
+    linear-gradient(45deg, #795548 25%, transparent 25%, transparent 75%, #795548 75%, #795548),
+    linear-gradient(45deg, #795548 25%, transparent 25%, transparent 75%, #795548 75%, #795548);
+  background-size: 40px 40px;
+  background-position: 0 0, 20px 20px;
+}
+
+/* Glass Texture - Warm */
+.bg-glass-panel {
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 248, 225, 0.6);
+  box-shadow: 0 4px 6px -1px rgba(62, 39, 35, 0.1), 0 2px 4px -1px rgba(62, 39, 35, 0.06);
+}
+
+/* Tech Carpet Pattern - Replaced with Warm Area */
+.bg-tech-carpet {
+  background-color: var(--color-carpet-tech);
+  background-image: radial-gradient(#8D6E63 15%, transparent 16%);
+  background-size: 8px 8px;
+}
+
+/* Conveyor Animation */
+@keyframes scroll-conveyor {
+  0% { background-position: 0 0; }
+  100% { background-position: 0 40px; }
+}
+
+.animate-conveyor {
+  animation: scroll-conveyor 1s linear infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+.animate-float {
+  animation: float 2s ease-in-out infinite;
+}
+
+/* Cardboard Texture */
+.bg-cardboard {
+  background-color: #d4a373;
+  background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.1'/%3E%3C/svg%3E");
 }
 
 body {
